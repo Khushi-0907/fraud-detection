@@ -1,0 +1,75 @@
+{
+  "trained_at": "2026-12-17T13:37:58+00:00",
+  "data_source": "PaySim (real): paysim.csv",
+  "features": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "errorBalanceOrig",
+    "errorBalanceDest",
+    "drainsAccount",
+    "destUntouched",
+    "hourOfDay",
+    "isTransfer"
+  ],
+  "scope_types": [
+    "TRANSFER",
+    "CASH_OUT"
+  ],
+  "threshold": 0.02,
+  "best_iteration": 85,
+  "false_alarm_cost": 5000.0,
+  "split": {
+    "train_steps": [
+      1,
+      445
+    ],
+    "val_steps": [
+      446,
+      594
+    ],
+    "test_steps": [
+      595,
+      743
+    ]
+  },
+  "metrics_test": {
+    "logistic_regression": {
+      "pr_auc": 0.9995455421395751,
+      "roc_auc": 0.9999766114150328,
+      "recall_at_90_precision": 0.9993954050785974,
+      "threshold": 0.74,
+      "precision": 0.9927623642943305,
+      "recall": 0.9951632406287787,
+      "flagged": 1658,
+      "true_positives": 1646,
+      "false_positives": 12,
+      "missed_frauds": 8,
+      "total_cost": 42604639.34000015,
+      "approve_everything_cost": 2722434569.36,
+      "loss_reduction_pct": 98.4350536898297,
+      "n_rows": 51286,
+      "n_fraud": 1654
+    },
+    "xgboost": {
+      "pr_auc": 0.9999996347114326,
+      "roc_auc": 0.9999999878184453,
+      "recall_at_90_precision": 1.0,
+      "threshold": 0.02,
+      "precision": 0.9833531510107015,
+      "recall": 1.0,
+      "flagged": 1682,
+      "true_positives": 1654,
+      "false_positives": 28,
+      "missed_frauds": 0,
+      "total_cost": 140000.0,
+      "approve_everything_cost": 2722434569.36,
+      "loss_reduction_pct": 99.99485754399478,
+      "n_rows": 51286,
+      "n_fraud": 1654
+    }
+  }
+}
