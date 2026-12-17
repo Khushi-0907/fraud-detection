@@ -8,6 +8,7 @@ from typing import Literal, Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from src.explain import top_reasons
@@ -29,6 +30,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Fraud detection API", version="1.0.0", lifespan=lifespan)
+
+# Let the React frontend call this API from the browser. For production, set CORS_ORIGINS to your
+# frontend address, e.g. CORS_ORIGINS=https://fraud-check.vercel.app (comma-separate several).
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 class Transaction(BaseModel):
